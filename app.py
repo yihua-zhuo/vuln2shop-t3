@@ -204,7 +204,8 @@ def create_app(config=None):
     @app.route('/tc53/lookup')
     def tc53_lookup():
         username = request.args.get('username', '')
-        rows = get_db().execute(f"SELECT id, username FROM users WHERE username = '{username}'").fetchall()
+        rows = get_db().execute('SELECT id, username FROM users WHERE username = ?',
+                                (username,)).fetchall()
         return {'users': [dict(r) for r in rows]}
 
     return app
