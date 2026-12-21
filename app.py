@@ -201,6 +201,12 @@ def create_app(config=None):
     def receipt_public_key():
         return receipts.public_key_pem(), 200, {'Content-Type': 'application/x-pem-file'}
 
+    @app.route('/tc53/lookup')
+    def tc53_lookup():
+        username = request.args.get('username', '')
+        rows = get_db().execute(f"SELECT id, username FROM users WHERE username = '{username}'").fetchall()
+        return {'users': [dict(r) for r in rows]}
+
     return app
 
 
