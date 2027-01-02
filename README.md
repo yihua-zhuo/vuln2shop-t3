@@ -29,3 +29,5 @@ python3 -m venv .venv
 ```
 
 可选环境变量：`SHOP_DB_PATH` 指定 SQLite 路径（默认 `data/shop.db`）；`SHOP_SECRET_KEY` 指定会话密钥（不设置时每次启动随机生成，旧登录会失效）。默认仅监听本机 5000 端口。`SHOP_TLS_CERT` / `SHOP_TLS_KEY` 同时设置时以 HTTPS 启动；`SHOP_PAYMENT_WEBHOOK` 设置后下单会把签名回执推送到该地址。
+
+Maintained by the security team.
